@@ -1,0 +1,247 @@
+/* =====================================================
+   ROSE STUDIO — SISTEMA DE TEMA + TRANSICIÓN ALBA
+   ===================================================== */
+
+:root {
+    color-scheme: light;
+    --page-bg: #ffffff;
+    --surface: #f4f4f2;
+    --surface-2: #ecece8;
+    --text: #0a0a0a;
+    --text-soft: #666666;
+    --border-theme: rgba(10,10,10,.12);
+    --green: #4c5f47;
+    --green-dark: #354532;
+    --green-light: #71806c;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #0a0a0a;
+    --surface: #121412;
+    --surface-2: #1a1c19;
+    --text: #ffffff;
+    --text-soft: #b8b8b8;
+    --border-theme: rgba(255,255,255,.12);
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text);
+    transition: background-color .55s ease, color .55s ease;
+}
+
+/* Mantiene los componentes del Home alineados con el tema */
+.intro-section,
+.featured-section,
+.products-section,
+.collection-page,
+.page-shell,
+.contact-page,
+.about-page,
+.account-page,
+.checkout-page,
+.cart-page {
+    background: var(--page-bg);
+    color: var(--text);
+    transition: background-color .55s ease, color .55s ease;
+}
+
+.featured-section {
+    background: var(--surface);
+}
+
+.text-link {
+    border-color: var(--text);
+}
+
+.section-label,
+.brand-name {
+    color: var(--green);
+}
+
+/* =====================================================
+   BOTÓN DE TEMA
+   ===================================================== */
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-theme);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform .25s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+    transform: rotate(12deg);
+}
+
+.theme-toggle:focus-visible,
+.search-input:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   TRANSICIÓN ALBA / ROCÍO
+   ===================================================== */
+
+.theme-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 52%, rgba(255,255,255,.96) 0 5%, rgba(255,255,255,.5) 13%, transparent 34%),
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(76,95,71,.12));
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+html[data-theme="dark"] .theme-transition {
+    background:
+        radial-gradient(circle at 50% 52%, rgba(255,255,255,.13) 0 5%, rgba(76,95,71,.15) 13%, transparent 34%),
+        linear-gradient(180deg, rgba(10,10,10,.05), rgba(76,95,71,.16));
+}
+
+.theme-transition.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.alba-sun {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    transform: translate(-50%,-50%) scale(.35);
+    background: #fff;
+    box-shadow: 0 0 55px rgba(255,255,255,.75), 0 0 130px rgba(76,95,71,.28);
+    opacity: 0;
+}
+
+.theme-transition.active .alba-sun {
+    animation: albaSun 1.05s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.dew-leaf {
+    position: absolute;
+    width: 70px;
+    height: 34px;
+    border-radius: 100% 0 100% 0;
+    border: 1px solid rgba(255,255,255,.48);
+    background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(76,95,71,.32));
+    opacity: 0;
+    filter: blur(.1px);
+}
+
+.dew-leaf::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    top: 7px;
+    left: 18px;
+    box-shadow: 0 0 10px rgba(255,255,255,.7);
+}
+
+.leaf-1 { left: 8%; top: 24%; transform: rotate(18deg); }
+.leaf-2 { left: 22%; top: 68%; transform: rotate(-28deg); }
+.leaf-3 { left: 42%; top: 14%; transform: rotate(12deg); }
+.leaf-4 { right: 12%; top: 27%; transform: rotate(-16deg); }
+.leaf-5 { right: 23%; top: 70%; transform: rotate(30deg); }
+.leaf-6 { right: 42%; top: 18%; transform: rotate(-22deg); }
+.leaf-7 { left: 4%; top: 48%; transform: rotate(-8deg); }
+.leaf-8 { right: 4%; top: 50%; transform: rotate(9deg); }
+
+.theme-transition.active .dew-leaf {
+    animation: leafRelease 1.05s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.theme-transition.active .leaf-2,
+.theme-transition.active .leaf-5 { animation-delay: .08s; }
+.theme-transition.active .leaf-3,
+.theme-transition.active .leaf-6 { animation-delay: .13s; }
+.theme-transition.active .leaf-4,
+.theme-transition.active .leaf-7 { animation-delay: .18s; }
+.theme-transition.active .leaf-8 { animation-delay: .23s; }
+
+.alba-label {
+    position: absolute;
+    left: 50%;
+    top: calc(52% + 72px);
+    transform: translateX(-50%) translateY(10px);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: 5px;
+    opacity: 0;
+}
+
+.theme-transition.active .alba-label {
+    animation: albaLabel 1.05s ease forwards;
+}
+
+@keyframes albaSun {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.35); }
+    28% { opacity: 1; }
+    72% { opacity: 1; transform: translate(-50%,-50%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(5); }
+}
+
+@keyframes leafRelease {
+    0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)) scale(.65); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x, 0), -120px) rotate(35deg) scale(1.1); }
+}
+
+@keyframes albaLabel {
+    0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    30% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .theme-transition,
+    .theme-toggle { transition: none; }
+    .theme-transition.active .alba-sun,
+    .theme-transition.active .dew-leaf,
+    .theme-transition.active .alba-label { animation: none; }
+}
+
+/* FASE 2 — superficies y componentes sincronizados */
+body, .page-shell, .login-page, .intro-section, .featured-section, .scenic-section,
+.collection-page, .product-page, .cart-page, .checkout-page, .contact-page, .about-page,
+.account-page { transition:background-color .55s ease,color .55s ease,border-color .55s ease; }
+
+body::selection{background:var(--green);color:#fff}
+
+.theme-transition{z-index:5000}
+.dew-leaf{--x:0px}
+.leaf-1{--x:-180px}.leaf-2{--x:-120px}.leaf-3{--x:-55px}.leaf-4{--x:160px}
+.leaf-5{--x:120px}.leaf-6{--x:65px}.leaf-7{--x:-220px}.leaf-8{--x:220px}
+
+@media(max-width:700px){
+ .theme-transition .alba-sun{width:70px;height:70px}
+ .theme-transition .alba-label{font-size:13px;letter-spacing:4px}
+ .theme-transition .dew-leaf{width:52px;height:26px}
+}

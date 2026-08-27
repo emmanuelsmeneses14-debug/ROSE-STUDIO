@@ -1,0 +1,11 @@
+
+.account-page{padding:80px 5% 120px;background:var(--page-bg);color:var(--text);min-height:calc(100vh - 82px)}
+.account-hero{width:min(1200px,100%);margin:0 auto 55px}
+.account-dashboard{width:min(1200px,100%);margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.account-profile,.account-empty{background:var(--surface);border:1px solid var(--border-theme);padding:32px}
+.account-profile>p{font-size:9px;letter-spacing:3px;color:var(--green);font-weight:600}
+.account-profile h2{font:500 34px var(--serif);margin:12px 0}
+.account-profile span{display:block;color:var(--text-soft);font-size:12px;line-height:1.8}
+.account-profile .page-button{cursor:pointer;background:transparent;margin-top:22px}
+.account-empty{grid-column:1/-1;text-align:center;padding:80px 20px}.account-empty i{font-size:28px;color:var(--green)}.account-empty h2{font:500 38px var(--serif);margin:15px 0}.account-empty p{color:var(--text-soft);font-size:12px;margin-bottom:20px}
+@media(max-width:800px){.account-dashboard{grid-template-columns:1fr}}

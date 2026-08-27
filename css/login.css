@@ -1,0 +1,17 @@
+.login-page { min-height:calc(100vh - 82px); display:grid; place-items:center; padding:80px 5%; background:var(--page-bg); }
+.login-box { width:min(460px,100%); padding:48px; border:1px solid var(--border-theme); background:var(--surface); }
+.login-kicker { color:var(--green); font-size:10px; letter-spacing:4px; font-weight:600; }
+.login-box h1 { margin:12px 0 10px; font-family:var(--serif); font-size:54px; font-weight:500; color:var(--text); }
+.login-box > p { color:var(--text-soft); font-size:12px; line-height:1.7; }
+.login-form { margin-top:30px; display:grid; gap:16px; }
+.login-form label { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-soft); }
+.login-form input { width:100%; margin-top:7px; height:46px; border:1px solid var(--border-theme); background:var(--page-bg); color:var(--text); padding:0 14px; font:12px var(--sans); }
+.login-submit { height:48px; border:1px solid var(--green); background:var(--green); color:#fff; letter-spacing:2px; font-size:10px; font-weight:600; cursor:pointer; }
+.login-message { min-height:18px; color:var(--green); font-size:11px; }
+.login-footer { margin-top:25px; padding-top:20px; border-top:1px solid var(--border-theme); font-size:11px; color:var(--text-soft); }
+.login-footer a { color:var(--green); font-weight:600; }
+@media(max-width:500px){ .login-box{padding:32px 24px;} .login-box h1{font-size:46px;} }
+
+.password-field{position:relative;margin-top:7px}.password-field input{margin-top:0!important;padding-right:48px}.password-field button{position:absolute;right:5px;top:5px;width:36px;height:36px;border:0;background:transparent;color:var(--text-soft);cursor:pointer}.login-message.error{color:#a85b5b}.login-message.success{color:var(--green)}
+.login-box{box-shadow:0 25px 70px rgba(0,0,0,.08);transition:transform .4s,box-shadow .4s}.login-box:hover{transform:translateY(-3px);box-shadow:0 30px 80px rgba(0,0,0,.12)}
+.terms-check{display:flex!important;align-items:center;gap:8px;letter-spacing:0!important;text-transform:none!important}.terms-check input{width:auto!important;margin:0!important;height:auto!important}

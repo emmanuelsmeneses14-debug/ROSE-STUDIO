@@ -1,0 +1,59 @@
+/* =====================================================
+   LOADER DE NAVEGACIÓN — ALBA
+   ===================================================== */
+#page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a0a;
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .45s ease, visibility .45s ease;
+}
+
+#page-loader.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-core {
+    position: relative;
+    text-align: center;
+}
+
+.loader-sun {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 0 35px rgba(255,255,255,.18);
+    animation: loaderSun 1.2s ease-in-out infinite alternate;
+}
+
+.loader-brand {
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: 5px;
+}
+
+.loader-sub {
+    margin-top: 7px;
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: #71806c;
+}
+
+@keyframes loaderSun {
+    from { transform: translateY(6px) scale(.92); opacity: .55; }
+    to { transform: translateY(-4px) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-sun { animation: none; }
+}
